@@ -1,0 +1,6 @@
+node_modules/
+.next/
+bun.lock
+dev.log
+.env
+*.log
