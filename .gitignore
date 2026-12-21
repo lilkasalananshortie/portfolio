@@ -3,4 +3,4 @@ node_modules/
 bun.lock
 dev.log
 .env
-*.log
+*.log*.tsbuildinfo
