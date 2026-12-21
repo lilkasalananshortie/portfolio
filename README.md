@@ -22,6 +22,7 @@ Almost everything lives in `src/lib/data.ts`:
 | GitHub / LinkedIn / Facebook / Instagram | `socialLinks` (empty `""` links are hidden) |
 | Projects | `projects` (empty `github` / `liveDemo` hide the buttons) |
 | School / experience timeline | `experiences` |
+| Certifications | `certifications` |
 | Skills and the scrolling marquee | `skillCategories` |
 
 Files to drop in `public/`:

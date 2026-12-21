@@ -89,11 +89,11 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="mt-4 md:mt-6 text-base md:text-lg text-gray-600 dark:text-gray-400 max-w-xl mx-auto lg:mx-0 leading-relaxed"
+              className="mt-4 md:mt-6 text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-xl mx-auto lg:mx-0 leading-relaxed"
             >
-              A passionate student developer from the Philippines, building web
-              applications with modern technologies. Currently studying at STI
-              Balagtas and constantly learning, coding, and creating.
+              BSIT student at STI College Balagtas building web, mobile and
+              desktop apps — from a real-time jeepney tracking system to client
+              ordering platforms.
             </motion.p>
 
             {/* CTA Buttons */}
@@ -192,7 +192,7 @@ export default function HeroSection() {
                   animate={{ y: [0, -5, 0] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 >
-                  React &bull; TS &bull; Node
+                  React &bull; Laravel &bull; RN
                 </motion.div>
               </div>
             </div>

@@ -2,8 +2,8 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { GraduationCap } from "lucide-react";
-import { experiences } from "@/lib/data";
+import { GraduationCap, Award } from "lucide-react";
+import { experiences, certifications } from "@/lib/data";
 
 export default function ExperienceTimeline() {
   const ref = useRef(null);
@@ -35,8 +35,8 @@ export default function ExperienceTimeline() {
             </span>
           </h2>
           <p className="mt-4 text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-base md:text-lg">
-            My educational journey and the milestones that shaped me as a
-            developer — from Assumpta Academy to STI Balagtas, and beyond.
+            My education and the certifications I&apos;ve earned along the
+            way.
           </p>
         </motion.div>
 
@@ -118,6 +118,43 @@ export default function ExperienceTimeline() {
             );
           })}
         </div>
+
+        {/* Certifications */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.8, duration: 0.5 }}
+          className="max-w-5xl mx-auto mt-16 md:mt-20"
+        >
+          <h3 className="text-2xl md:text-3xl font-black uppercase text-center mb-8 dark:text-white">
+            <span className="inline-block bg-brutal-cyan text-black px-3 py-1 brutal-border -rotate-1">
+              Certifications
+            </span>
+          </h3>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {certifications.map((cert) => (
+              <div
+                key={cert.issuer + cert.name}
+                className="brutal-card bg-background p-4 flex items-center gap-3"
+              >
+                <div
+                  className="brutal-btn p-2 text-black shrink-0"
+                  style={{ backgroundColor: cert.color }}
+                >
+                  <Award className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                    {cert.issuer}
+                  </p>
+                  <p className="font-black leading-tight dark:text-white">
+                    {cert.name}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Mhaku Jose Manalili | Student Developer Portfolio",
   description:
-    "Aspiring full-stack developer from the Philippines. Student at STI Balagtas, building web applications with React, TypeScript, Node.js, and more.",
+    "BSIT student at STI College Balagtas building web, mobile and desktop apps with React, React Native, Laravel, Next.js and C#.",
   keywords: [
     "Mhaku Jose Manalili",
     "student developer",
@@ -24,20 +24,21 @@ export const metadata: Metadata = {
     "React",
     "TypeScript",
     "Next.js",
-    "Node.js",
+    "React Native",
+    "Laravel",
     "web development",
     "Philippines",
     "STI Balagtas",
   ],
   authors: [{ name: "Mhaku Jose Manalili" }],
   icons: { icon: "/logo.svg" },
-  // TODO: once deployed, add `metadataBase: new URL("https://your-domain")`
-  // and an og-image so link previews on Facebook/LinkedIn show a card.
+  metadataBase: new URL("https://portfolio-mu-blond-83.vercel.app"),
   openGraph: {
     title: "Mhaku Jose Manalili | Developer Portfolio",
     description:
-      "Aspiring full-stack developer building modern web experiences. Student at STI Balagtas.",
+      "BSIT student building web, mobile and desktop apps. Capstone: E-ChatCo, a jeepney tracking and cashless fare system.",
     type: "website",
+    url: "/",
   },
 };
 

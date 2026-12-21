@@ -24,14 +24,14 @@ const highlights = [
     icon: <Server className="w-6 h-6" />,
     title: "Full-Stack Curious",
     description:
-      "From frontend layouts to backend logic and database design, I love understanding the full picture. Working with multiple languages like JavaScript, Python, Java, and C# keeps things exciting and challenging.",
+      "From frontend layouts to backend logic and database design, I love understanding the full picture. I have shipped React Native apps on a Laravel API, Next.js storefronts and C# desktop systems.",
     color: "bg-brutal-cyan text-black",
   },
   {
     icon: <GraduationCap className="w-6 h-6" />,
     title: "Always Learning",
     description:
-      "As a student at STI Balagtas, I embrace every opportunity to grow. Whether it is a new framework, a new programming language, or a new concept — I am always eager to expand my knowledge and push my limits.",
+      "As a BSIT student at STI College Balagtas, I embrace every opportunity to grow. Whether it is a new framework, a new programming language, or a new concept — I am always eager to expand my knowledge and push my limits.",
     color: "bg-brutal-lime text-black",
   },
 ];
