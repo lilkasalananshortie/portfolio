@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Providers from "@/components/portfolio/Providers";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,6 +30,9 @@ export const metadata: Metadata = {
     "STI Balagtas",
   ],
   authors: [{ name: "Mhaku Jose Manaliil" }],
+  icons: { icon: "/logo.svg" },
+  // TODO: once deployed, add `metadataBase: new URL("https://your-domain")`
+  // and an og-image so link previews on Facebook/LinkedIn show a card.
   openGraph: {
     title: "Mhaku Jose Manaliil | Developer Portfolio",
     description:
@@ -47,7 +51,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

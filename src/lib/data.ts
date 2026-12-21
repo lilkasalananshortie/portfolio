@@ -11,13 +11,14 @@ export interface Project {
   github: string;
   liveDemo: string;
   color: string;
+  status: "done" | "in-progress" | "planned";
 }
 
 export interface Experience {
   id: number;
   role: string;
   company: string;
-  period: string;
+  period: string; // e.g. "2024 – Present"
   description: string;
   techUsed: string[];
   color: string;
@@ -35,73 +36,79 @@ export interface SkillCategory {
   skills: Skill[];
 }
 
-// ---- Projects (placeholders — waiting for themes) ----
+// ============================================================
+// Profile — edit this block first. Every section reads from it.
+// Leave a link as "" to hide it on the site (no more dead "#" links).
+// ============================================================
+export const profile = {
+  firstName: "Mhaku Jose",
+  lastName: "Manaliil",
+  fullName: "Mhaku Jose Manaliil",
+  brand: "MHAKU.DEV",
+  role: "Aspiring Full-Stack Developer",
+  location: "Philippines",
+  school: "STI Balagtas",
+  email: "mhakujosemanalili@gmail.com",
+  // Put your resume at public/resume.pdf, then set this to "/resume.pdf".
+  resumeUrl: "",
+  // Set to true when you are open to internships / OJT / freelance work.
+  openToWork: true,
+};
+
+export interface SocialLink {
+  label: string;
+  href: string;
+  icon: "github" | "linkedin" | "facebook" | "instagram";
+}
+
+// TODO: replace "" with your real profile URLs. Empty links are hidden.
+export const socialLinks: SocialLink[] = [
+  { label: "GitHub", href: "https://github.com/lilkasalananshortie", icon: "github" },
+  { label: "LinkedIn", href: "", icon: "linkedin" },
+  { label: "Facebook", href: "", icon: "facebook" },
+  { label: "Instagram", href: "", icon: "instagram" },
+].filter((l): l is SocialLink => l.href !== "");
+
+// ---- Projects ----
+// image: optional screenshot path (e.g. "/projects/portfolio.png" in public/).
+// github / liveDemo: leave "" to hide the button.
+// status: "done" | "in-progress" | "planned"
 export const projects: Project[] = [
   {
     id: 1,
-    title: "Coming Soon",
+    title: "Personal Portfolio",
     description:
-      "A new project is on the way. Stay tuned for something exciting — currently working on the design and theme.",
-    image: "https://picsum.photos/seed/project1/800/500",
-    techStack: ["React", "TypeScript", "Tailwind CSS"],
-    github: "#",
-    liveDemo: "#",
+      "This site. A single-page portfolio built with Next.js, TypeScript and Tailwind CSS in a neo-brutalist style, with dark mode, scroll animations and a project carousel.",
+    image: "",
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    github: "https://github.com/lilkasalananshortie/portfolio",
+    liveDemo: "",
     color: "#FACC15",
+    status: "in-progress",
   },
   {
     id: 2,
-    title: "Coming Soon",
+    title: "Next Project",
     description:
-      "Another project in the pipeline. Exploring modern technologies and creative ideas to build something meaningful.",
-    image: "https://picsum.photos/seed/project2/800/500",
-    techStack: ["Next.js", "Node.js", "PostgreSQL"],
-    github: "#",
-    liveDemo: "#",
+      "A new project is in the works. Replace this card with a school project, a capstone, or something you built to learn a new tool.",
+    image: "",
+    techStack: ["React", "Node.js", "MySQL"],
+    github: "",
+    liveDemo: "",
     color: "#FF4D8D",
+    status: "planned",
   },
   {
     id: 3,
-    title: "Coming Soon",
+    title: "Next Project",
     description:
-      "Cooking up something special. This project will showcase full-stack skills and attention to detail.",
-    image: "https://picsum.photos/seed/project3/800/500",
-    techStack: ["Python", "MongoDB", "Vite"],
-    github: "#",
-    liveDemo: "#",
+      "Another slot for real work. Even a small project with a clear problem, screenshots and a live link beats a long list of placeholders.",
+    image: "",
+    techStack: ["Python", "Java", "C#"],
+    github: "",
+    liveDemo: "",
     color: "#22D3EE",
-  },
-  {
-    id: 4,
-    title: "Coming Soon",
-    description:
-      "A passion project combining design and development. Watch this space for updates.",
-    image: "https://picsum.photos/seed/project4/800/500",
-    techStack: ["Java", "MySQL", "C#"],
-    github: "#",
-    liveDemo: "#",
-    color: "#A3E635",
-  },
-  {
-    id: 5,
-    title: "Coming Soon",
-    description:
-      "Experimenting with new tools and frameworks. This project will push the boundaries of what I can build.",
-    image: "https://picsum.photos/seed/project5/800/500",
-    techStack: ["Supabase", "Tailwind CSS", "TypeScript"],
-    github: "#",
-    liveDemo: "#",
-    color: "#F97316",
-  },
-  {
-    id: 6,
-    title: "Coming Soon",
-    description:
-      "Building with purpose and passion. More details coming soon as the theme takes shape.",
-    image: "https://picsum.photos/seed/project6/800/500",
-    techStack: ["Laravel", "React", "MySQL"],
-    github: "#",
-    liveDemo: "#",
-    color: "#8B5CF6",
+    status: "planned",
   },
 ];
 
@@ -161,6 +168,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "C#", icon: "🔷", level: 3 },
       { name: "JavaScript", icon: "💛", level: 5 },
       { name: "REST APIs", icon: "🔗", level: 4 },
+      { name: "Laravel", icon: "🔴", level: 3 },
     ],
   },
   {
@@ -171,7 +179,6 @@ export const skillCategories: SkillCategory[] = [
       { name: "PostgreSQL", icon: "🐘", level: 3 },
       { name: "MongoDB", icon: "🍃", level: 3 },
       { name: "Supabase", icon: "⚡", level: 3 },
-      { name: "Laravel", icon: "🔴", level: 3 },
     ],
   },
   {
@@ -196,8 +203,18 @@ export const navLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
-// ---- Social Links ----
-export const socialLinks = [
-  { label: "Facebook", href: "https://facebook.com", icon: "facebook" },
-  { label: "Instagram", href: "https://instagram.com", icon: "instagram" },
+// ---- About stats (keep these honest — recruiters check) ----
+export const stats = [
+  {
+    label: "Technologies",
+    value: `${skillCategories.reduce((n, c) => n + c.skills.length, 0)}`,
+    color: "bg-brutal-pink",
+  },
+  {
+    label: "Projects",
+    value: `${projects.filter((p) => p.status !== "planned").length}`,
+    color: "bg-brutal-yellow",
+  },
+  { label: "Currently Learning", value: "∞", color: "bg-brutal-cyan" },
+  { label: "Cups of Coffee", value: "999+", color: "bg-brutal-lime" },
 ];

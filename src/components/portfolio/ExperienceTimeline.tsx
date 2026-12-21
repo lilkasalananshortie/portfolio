@@ -2,7 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Briefcase } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 import { experiences } from "@/lib/data";
 
 export default function ExperienceTimeline() {
@@ -79,7 +79,7 @@ export default function ExperienceTimeline() {
                   {/* Period Badge */}
                   <div className="inline-block mb-2">
                     <span
-                      className="brutal-btn text-white px-3 py-1 text-xs font-bold uppercase tracking-wider"
+                      className="brutal-btn text-black px-3 py-1 text-xs font-bold uppercase tracking-wider"
                       style={{ backgroundColor: exp.color }}
                     >
                       {exp.period}
@@ -88,7 +88,7 @@ export default function ExperienceTimeline() {
 
                   {/* Role */}
                   <h3 className="text-lg md:text-xl font-black uppercase dark:text-white flex items-center gap-2 md:justify-start justify-start">
-                    <Briefcase className="w-5 h-5 shrink-0 hidden md:inline-flex" />
+                    <GraduationCap className="w-5 h-5 shrink-0 hidden md:inline-flex" />
                     {exp.role}
                   </h3>
 
@@ -107,7 +107,7 @@ export default function ExperienceTimeline() {
                     {exp.techUsed.map((tech) => (
                       <span
                         key={tech}
-                        className="text-xs font-bold px-2 py-0.5 brutal-border bg-gray-100 dark:bg-gray-800"
+                        className="text-xs font-bold px-2 py-0.5 brutal-border bg-gray-100 dark:bg-gray-800 dark:text-white"
                       >
                         {tech}
                       </span>

@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import { Zap, Heart, ArrowUp } from "lucide-react";
-import { FacebookIcon, InstagramIcon } from "./HeroSection";
+import { navLinks, profile, socialLinks } from "@/lib/data";
+import { SocialIcon, socialColors } from "./SocialIcons";
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -12,7 +13,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t-3 border-black dark:border-white" style={{ borderTop: "3px solid" }}>
+    <footer className="relative border-t-[3px] border-black dark:border-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
           {/* Brand */}
@@ -41,14 +42,7 @@ export default function Footer() {
               Quick Links
             </h3>
             <div className="grid grid-cols-2 gap-2">
-              {[
-                { label: "Home", href: "#hero" },
-                { label: "About", href: "#about" },
-                { label: "Projects", href: "#projects" },
-                { label: "Skills", href: "#skills" },
-                { label: "Journey", href: "#experience" },
-                { label: "Contact", href: "#contact" },
-              ].map((link) => (
+              {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
@@ -66,21 +60,18 @@ export default function Footer() {
               Connect
             </h3>
             <div className="flex gap-2">
-              {[
-                { icon: <FacebookIcon className="w-4 h-4" />, href: "https://facebook.com", color: "bg-[#1877F2] text-white" },
-                { icon: <InstagramIcon className="w-4 h-4" />, href: "https://instagram.com", color: "bg-[#E4405F] text-white" },
-              ].map((social, i) => (
+              {socialLinks.map((social) => (
                 <motion.a
-                  key={i}
+                  key={social.label}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`brutal-btn ${social.color} p-2.5`}
+                  className={`brutal-btn ${socialColors[social.icon]} p-2.5`}
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
-                  aria-label="Social link"
+                  aria-label={social.label}
                 >
-                  {social.icon}
+                  <SocialIcon icon={social.icon} className="w-4 h-4" />
                 </motion.a>
               ))}
             </div>
@@ -88,9 +79,9 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-8 md:mt-10 pt-6 border-t-2 border-black dark:border-white flex flex-col sm:flex-row items-center justify-between gap-4" style={{ borderTop: "2px solid" }}>
+        <div className="mt-8 md:mt-10 pt-6 border-t-2 border-black dark:border-white flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-gray-600 dark:text-gray-400 font-medium flex items-center gap-1">
-            &copy; {currentYear} Mhaku Jose Manaliil. Built with{" "}
+            &copy; {currentYear} {profile.fullName}. Built with{" "}
             <Heart className="w-4 h-4 text-brutal-pink fill-brutal-pink" /> and
             lots of ☕
           </p>

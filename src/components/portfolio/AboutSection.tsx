@@ -3,13 +3,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Code2, Palette, Server, GraduationCap } from "lucide-react";
-
-const stats = [
-  { label: "Projects Built", value: "10+", color: "bg-brutal-yellow" },
-  { label: "Technologies", value: "15+", color: "bg-brutal-pink" },
-  { label: "Currently Learning", value: "∞", color: "bg-brutal-cyan" },
-  { label: "Cups of Coffee", value: "999+", color: "bg-brutal-lime" },
-];
+import { stats } from "@/lib/data";
 
 const highlights = [
   {
@@ -64,9 +58,8 @@ export default function AboutSection() {
           </h2>
           <p className="mt-4 text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-base md:text-lg">
             A student developer from the Philippines with a passion for building
-            things that live on the internet. I specialize in creating
-            exceptional digital experiences that are fast, accessible, and
-            visually bold.
+            things that live on the internet. I enjoy making web experiences
+            that are fast, accessible and visually bold.
           </p>
         </motion.div>
 

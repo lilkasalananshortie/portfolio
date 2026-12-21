@@ -1,7 +1,3 @@
-"use client";
-
-import { ThemeProvider } from "next-themes";
-import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "@/components/portfolio/Navbar";
 import ScrollProgress from "@/components/portfolio/ScrollProgress";
 import HeroSection from "@/components/portfolio/HeroSection";
@@ -14,10 +10,16 @@ import Footer from "@/components/portfolio/Footer";
 
 export default function PortfolioPage() {
   return (
-    <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] brutal-btn bg-brutal-yellow text-black px-4 py-2"
+      >
+        Skip to content
+      </a>
       <ScrollProgress />
       <Navbar />
-      <main className="min-h-screen bg-background text-foreground">
+      <main id="main" className="min-h-screen bg-background text-foreground">
         <HeroSection />
         <AboutSection />
         <ProjectsSection />
@@ -26,6 +28,6 @@ export default function PortfolioPage() {
         <ContactSection />
       </main>
       <Footer />
-    </ThemeProvider>
+    </>
   );
 }

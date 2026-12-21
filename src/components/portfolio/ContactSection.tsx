@@ -8,17 +8,31 @@ import {
   Download,
   CheckCircle,
 } from "lucide-react";
-import { FacebookIcon, InstagramIcon } from "./HeroSection";
+import { profile, socialLinks } from "@/lib/data";
+import { SocialIcon, socialColors } from "./SocialIcons";
 
 export default function ContactSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // No backend/email service is configured, so the form opens the
+  // visitor's email app with everything pre-filled. To receive messages
+  // directly, swap this for Formspree, Resend or a Next.js API route.
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const name = String(data.get("name") ?? "");
+    const email = String(data.get("email") ?? "");
+    const subject = String(data.get("subject") ?? "");
+    const message = String(data.get("message") ?? "");
+    const body = `${message}\n\n— ${name} (${email})`;
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
     setIsSubmitted(true);
-    setTimeout(() => setIsSubmitted(false), 3000);
+    e.currentTarget.reset();
+    setTimeout(() => setIsSubmitted(false), 4000);
   };
 
   return (
@@ -62,6 +76,7 @@ export default function ContactSection() {
                   </label>
                   <input
                     id="name"
+                    name="name"
                     type="text"
                     required
                     placeholder="Your Name"
@@ -77,6 +92,7 @@ export default function ContactSection() {
                   </label>
                   <input
                     id="email"
+                    name="email"
                     type="email"
                     required
                     placeholder="you@example.com"
@@ -94,6 +110,7 @@ export default function ContactSection() {
                 </label>
                 <input
                   id="subject"
+                  name="subject"
                   type="text"
                   required
                   placeholder="What's this about?"
@@ -110,6 +127,7 @@ export default function ContactSection() {
                 </label>
                 <textarea
                   id="message"
+                  name="message"
                   required
                   rows={5}
                   placeholder="Tell me about your project or just say hi..."
@@ -131,7 +149,7 @@ export default function ContactSection() {
                 {isSubmitted ? (
                   <>
                     <CheckCircle className="w-5 h-5" />
-                    Message Sent!
+                    Opening your email app…
                   </>
                 ) : (
                   <>
@@ -158,13 +176,11 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <h3 className="font-black text-lg uppercase">Email Me</h3>
-                  <p className="text-sm opacity-90">
-                    mhakujosemanalili@gmail.com
-                  </p>
+                  <p className="text-sm opacity-90 break-all">{profile.email}</p>
                 </div>
               </div>
               <motion.a
-                href="mailto:mhakujosemanalili@gmail.com"
+                href={`mailto:${profile.email}`}
                 className="brutal-btn bg-white text-brutal-pink px-4 py-2 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -183,18 +199,36 @@ export default function ContactSection() {
                 <div>
                   <h3 className="font-black text-lg uppercase">Resume</h3>
                   <p className="text-sm opacity-80">
-                    Download my latest resume
+                    {profile.resumeUrl
+                      ? "Download my latest resume"
+                      : "Resume available on request"}
                   </p>
                 </div>
               </div>
-              <motion.button
-                className="brutal-btn bg-black text-brutal-cyan px-4 py-2 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Download className="w-4 h-4" />
-                Download PDF
-              </motion.button>
+              {profile.resumeUrl ? (
+                <motion.a
+                  href={profile.resumeUrl}
+                  download
+                  className="brutal-btn bg-black text-brutal-cyan px-4 py-2 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <Download className="w-4 h-4" />
+                  Download PDF
+                </motion.a>
+              ) : (
+                <motion.a
+                  href={`mailto:${profile.email}?subject=${encodeURIComponent(
+                    "Resume request"
+                  )}`}
+                  className="brutal-btn bg-black text-brutal-cyan px-4 py-2 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <Mail className="w-4 h-4" />
+                  Request Resume
+                </motion.a>
+              )}
             </div>
 
             {/* Social Links */}
@@ -203,37 +237,21 @@ export default function ContactSection() {
                 Follow Me
               </h3>
               <div className="flex gap-3">
-                {[
-                  {
-                    icon: <FacebookIcon className="w-5 h-5" />,
-                    href: "https://facebook.com",
-                    color: "bg-[#1877F2] text-white",
-                  },
-                  {
-                    icon: <InstagramIcon className="w-5 h-5" />,
-                    href: "https://instagram.com",
-                    color: "bg-[#E4405F] text-white",
-                  },
-                  {
-                    icon: <Mail className="w-5 h-5" />,
-                    href: "mailto:mhakujosemanalili@gmail.com",
-                    color: "bg-brutal-pink text-white",
-                  },
-                ].map((social, i) => (
+                {socialLinks.map((social) => (
                   <motion.a
-                    key={i}
+                    key={social.label}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`brutal-btn ${social.color} p-3`}
+                    className={`brutal-btn ${socialColors[social.icon]} p-3`}
                     whileHover={{
                       scale: 1.15,
                       rotate: 5,
                     }}
                     whileTap={{ scale: 0.9 }}
-                    aria-label="Social link"
+                    aria-label={social.label}
                   >
-                    {social.icon}
+                    <SocialIcon icon={social.icon} />
                   </motion.a>
                 ))}
               </div>

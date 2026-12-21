@@ -250,3 +250,23 @@ html {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Respect reduced-motion for CSS animations too */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Visible keyboard focus in the brutalist style */
+:focus-visible {
+  outline: 3px solid #FACC15;
+  outline-offset: 3px;
+}

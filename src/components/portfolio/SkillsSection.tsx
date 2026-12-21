@@ -6,7 +6,11 @@ import { skillCategories } from "@/lib/data";
 
 function SkillBar({ level }: { level: number }) {
   return (
-    <div className="flex gap-1">
+    <div
+      className="flex gap-1"
+      role="img"
+      aria-label={`${level} out of 5`}
+    >
       {Array.from({ length: 5 }).map((_, i) => (
         <div
           key={i}
@@ -60,23 +64,8 @@ export default function SkillsSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  const marqueeTechs = [
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Tailwind CSS",
-    "Node.js",
-    "Python",
-    "PostgreSQL",
-    "Docker",
-    "AWS",
-    "GraphQL",
-    "Prisma",
-    "Redis",
-    "Figma",
-    "Git",
-    "Framer Motion",
-  ];
+  // Derived from the skill list so the marquee never claims tools you have not listed.
+  const marqueeTechs = skillCategories.flatMap((c) => c.skills.map((s) => s.name));
 
   return (
     <section id="skills" className="py-20 md:py-28 relative" ref={ref}>
@@ -95,8 +84,8 @@ export default function SkillsSection() {
             </span>
           </h2>
           <p className="mt-4 text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-base md:text-lg">
-            Technologies and tools I work with on a daily basis to build modern,
-            scalable applications.
+            Languages, frameworks and tools I have used in school and personal
+            projects.
           </p>
         </motion.div>
 

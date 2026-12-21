@@ -56,8 +56,8 @@ export default function ProjectsSection() {
               </span>
             </h2>
             <p className="mt-3 text-gray-600 dark:text-gray-400 max-w-xl text-base md:text-lg">
-              A selection of projects I&apos;ve worked on — from full-stack
-              applications to open-source contributions and creative experiments.
+              Things I&apos;ve built and things I&apos;m building — school
+              work, personal projects and experiments.
             </p>
           </div>
 
@@ -106,16 +106,32 @@ export default function ProjectsSection() {
                       className="relative w-full h-48 md:h-56 overflow-hidden"
                       style={{ borderTop: "3px solid", borderLeft: "3px solid", borderRight: "3px solid", borderColor: "currentColor" }}
                     >
-                      <div
-                        className="w-full h-full flex items-center justify-center text-5xl md:text-6xl"
-                        style={{ backgroundColor: project.color }}
-                      >
-                        🚀
-                      </div>
+                      {project.image ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={project.image}
+                          alt={`${project.title} screenshot`}
+                          className="w-full h-full object-cover"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div
+                          className="w-full h-full flex items-center justify-center text-5xl md:text-6xl"
+                          style={{ backgroundColor: project.color }}
+                          aria-hidden
+                        >
+                          {project.status === "planned" ? "🚧" : "🚀"}
+                        </div>
+                      )}
                       {/* Project number badge */}
                       <div className="absolute top-3 left-3 bg-black text-white brutal-btn px-3 py-1 text-xs font-bold">
                         #{String(project.id).padStart(2, "0")}
                       </div>
+                      {project.status !== "done" && (
+                        <div className="absolute top-3 right-3 bg-white text-black brutal-btn px-3 py-1 text-xs font-bold">
+                          {project.status === "planned" ? "Coming Soon" : "In Progress"}
+                        </div>
+                      )}
                     </div>
 
                     {/* Content */}
@@ -132,7 +148,7 @@ export default function ProjectsSection() {
                         {project.techStack.map((tech) => (
                           <span
                             key={tech}
-                            className="text-xs font-bold px-2 py-1 brutal-border"
+                            className="text-xs font-bold px-2 py-1 brutal-border text-black"
                             style={{ backgroundColor: project.color }}
                           >
                             {tech}
@@ -140,32 +156,38 @@ export default function ProjectsSection() {
                         ))}
                       </div>
 
-                      {/* Action Buttons */}
-                      <div className="flex gap-2 mt-4 md:mt-5">
-                        <motion.a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="brutal-btn bg-black text-white px-4 py-2 text-xs font-bold uppercase tracking-wider flex items-center gap-2"
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                        >
-                          <Github className="w-4 h-4" />
-                          Code
-                        </motion.a>
-                        <motion.a
-                          href={project.liveDemo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="brutal-btn px-4 py-2 text-xs font-bold uppercase tracking-wider flex items-center gap-2"
-                          style={{ backgroundColor: project.color }}
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                        >
-                          <ExternalLink className="w-4 h-4" />
-                          Live Demo
-                        </motion.a>
-                      </div>
+                      {/* Action Buttons (hidden when there is no link) */}
+                      {(project.github || project.liveDemo) && (
+                        <div className="flex gap-2 mt-4 md:mt-5">
+                          {project.github && (
+                            <motion.a
+                              href={project.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="brutal-btn bg-black text-white px-4 py-2 text-xs font-bold uppercase tracking-wider flex items-center gap-2"
+                              whileHover={{ scale: 1.05 }}
+                              whileTap={{ scale: 0.95 }}
+                            >
+                              <Github className="w-4 h-4" />
+                              Code
+                            </motion.a>
+                          )}
+                          {project.liveDemo && (
+                            <motion.a
+                              href={project.liveDemo}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="brutal-btn text-black px-4 py-2 text-xs font-bold uppercase tracking-wider flex items-center gap-2"
+                              style={{ backgroundColor: project.color }}
+                              whileHover={{ scale: 1.05 }}
+                              whileTap={{ scale: 0.95 }}
+                            >
+                              <ExternalLink className="w-4 h-4" />
+                              Live Demo
+                            </motion.a>
+                          )}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </motion.div>
