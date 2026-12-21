@@ -14,11 +14,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mhaku Jose Manaliil | Student Developer Portfolio",
+  title: "Mhaku Jose Manalili | Student Developer Portfolio",
   description:
     "Aspiring full-stack developer from the Philippines. Student at STI Balagtas, building web applications with React, TypeScript, Node.js, and more.",
   keywords: [
-    "Mhaku Jose Manaliil",
+    "Mhaku Jose Manalili",
     "student developer",
     "portfolio",
     "React",
@@ -29,12 +29,12 @@ export const metadata: Metadata = {
     "Philippines",
     "STI Balagtas",
   ],
-  authors: [{ name: "Mhaku Jose Manaliil" }],
+  authors: [{ name: "Mhaku Jose Manalili" }],
   icons: { icon: "/logo.svg" },
   // TODO: once deployed, add `metadataBase: new URL("https://your-domain")`
   // and an og-image so link previews on Facebook/LinkedIn show a card.
   openGraph: {
-    title: "Mhaku Jose Manaliil | Developer Portfolio",
+    title: "Mhaku Jose Manalili | Developer Portfolio",
     description:
       "Aspiring full-stack developer building modern web experiences. Student at STI Balagtas.",
     type: "website",

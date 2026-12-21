@@ -1,5 +1,5 @@
 // ============================================================
-// Portfolio Data for Mhaku Jose Manaliil
+// Portfolio Data for Mhaku Jose Manalili
 // ============================================================
 
 export interface Project {
@@ -42,8 +42,8 @@ export interface SkillCategory {
 // ============================================================
 export const profile = {
   firstName: "Mhaku Jose",
-  lastName: "Manaliil",
-  fullName: "Mhaku Jose Manaliil",
+  lastName: "Manalili",
+  fullName: "Mhaku Jose Manalili",
   brand: "MHAKU.DEV",
   role: "Aspiring Full-Stack Developer",
   location: "Philippines",
