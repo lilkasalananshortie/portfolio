@@ -65,7 +65,7 @@ export const profile = {
   role: "Aspiring Full-Stack Developer",
   location: "Bulakan, Bulacan, Philippines",
   school: "STI Balagtas",
-  email: "mhakujosemanalili@gmail.com",
+  email: "manalilimhakujose@gmail.com",
   // Put your resume at public/resume.pdf, then set this to "/resume.pdf".
   resumeUrl: "",
   // Set to true when you are open to internships / OJT / freelance work.
